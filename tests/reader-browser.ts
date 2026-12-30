@@ -7,6 +7,24 @@ const page=await browser.newPage();
 const base=process.env.LAB_URL || 'http://127.0.0.1:8765';
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 try {
+ for(const entry of ['/', '/site/']) {
+  await page.goto(base+entry);
+  await page.getByRole('link',{name:'Train your own model'}).click();
+  await page.waitForSelector('#guide-body h1');
+  assert.equal(await page.locator('#guide-body h1').innerText(),'Train your own model');
+  assert.equal(await page.locator('#reader-toc a').count(),7);
+  assert.equal(await page.locator('#guide-body a[href*="hmason/pretraining-handbook/blob/"]').count(),12);
+  const script=await page.getByRole('link',{name:'tiny_run.py'}).getAttribute('href');
+  assert.match(await (await page.request.get(script)).text(),/class TinyLM/);
+  await page.setViewportSize({width:390,height:844});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await page.screenshot({path:'/tmp/llm-pretraining-mobile.png'});
+  await page.getByRole('link',{name:'Lab 02-03'}).click();
+  await page.waitForSelector('#guide-body h1');
+  assert.match(await page.locator('#lab-title').innerText(),/resumable training loop/i);
+  await page.setViewportSize({width:1280,height:900});
+ }
+
  await page.goto(`${base}/docs/06-resources.md`);
  await page.waitForSelector('#guide-body table th');
  assert.ok(page.url().includes('read.html?doc='));

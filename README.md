@@ -47,6 +47,7 @@ The initial release includes a working learning interface, course instructions, 
 | [24-week bootcamp](docs/00-personalized-bootcamp.md) | Primary experienced-engineer route |
 | [Interactive workbench](docs/10-interactive.md) | Lessons, visuals, quizzes, learning records |
 | [Zero to Hero companion](docs/18-zero-to-hero.md) | Study track for Andrej Karpathy's free lecture series, with interactive panels and runnable samples |
+| [Train your own model](docs/19-pretraining.md) | CPU walkthrough from raw examples to a reloaded tiny transformer, with Pre-training Handbook readings |
 | [Home hardware](docs/09-home-lab.md) | Personal hardware settings, CPU/GPU routes, and measured memory limits |
 | [Open-source lane](docs/08-open-source.md) | Current contribution candidates and first-ten-day plan |
 | [Timeline](docs/01-timeline.md) | Prerequisites, minimum plausible routes, hours, reforecasting |
