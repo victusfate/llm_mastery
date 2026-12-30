@@ -9,7 +9,7 @@ createServer(async(request,response)=>{
  try {
   const url=new URL(request.url || '/',`http://localhost:${port}`);
   let path=decodeURIComponent(url.pathname);
-  if(path==='/')path='/site/play.html';
+  if(path==='/')path='/index.html';
   if(path.endsWith('/'))path+='index.html';
   const parts=path.slice(1).split('/'),file=resolve(root,'.'+path);
   if(!file.startsWith(root+sep)||parts.some(p=>p.startsWith('.')||p==='private')||(!publicDirectories.includes(parts[0])&&!publicFiles.includes(parts.join('/')))||!types[extname(file)])throw new Error('Not public');
